@@ -1,0 +1,57 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zayansalman/gmail-attachments-mcp",
+  "description": "Minimal MCP server for downloading Gmail attachments to disk. Read-only OAuth by default.",
+  "repository": {
+    "url": "https://github.com/zayansalman/gmail-attachments-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "gmail-attachments-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve",
+          "description": "Subcommand that runs the stdio MCP server."
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "GMAIL_MCP_CREDENTIALS",
+          "description": "Path to the Google OAuth client secret JSON. Default: $XDG_CONFIG_HOME/gmail-attachments-mcp/credentials.json.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        },
+        {
+          "name": "GMAIL_MCP_TOKEN",
+          "description": "Path to the cached Gmail OAuth refresh token. Default: $XDG_CONFIG_HOME/gmail-attachments-mcp/token.json.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "filepath"
+        },
+        {
+          "name": "GMAIL_MCP_DEFAULT_DEST_DIR",
+          "description": "Default directory where downloaded attachments are saved when the tool call does not specify dest_dir. Default: ~/Downloads.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        },
+        {
+          "name": "GMAIL_MCP_SCOPES",
+          "description": "Comma-separated Google OAuth scopes. Default: https://www.googleapis.com/auth/gmail.readonly.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
