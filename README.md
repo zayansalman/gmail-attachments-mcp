@@ -175,6 +175,25 @@ You changed `$GMAIL_MCP_SCOPES` without re-authorizing. Run `gmail-attachments-m
 
 Pick this one if you want a tiny, focused, read-only tool. Pick a fuller one if you also need to send mail, manage labels, drafts, threads, etc.
 
+## Authentication — bring your own Google OAuth client
+
+There are **no API keys and no shipped secrets**. The server authenticates to *your* Google account with an OAuth client *you* create, and caches a refresh token locally. The author has zero access to your data.
+
+- **Why your own client?** Google's restricted scopes (here, `gmail.readonly`) can't be redistributed in a shared app, and an unverified shared app is capped at 100 users. "Bring your own OAuth client" is the standard pattern for personal-data MCP servers.
+- **What you need:** a free Google Cloud project, the Gmail API enabled, an OAuth consent screen, and a Desktop OAuth client. Full walkthrough → [docs/setup-google-oauth.md](docs/setup-google-oauth.md).
+- **Where your token lives:** `~/.config/gmail-attachments-mcp/token.json` (mode `0600`). Delete it to revoke locally; revoke fully at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+- **No hosted/SaaS option** — everything runs locally; your mail never touches a third-party server.
+
+## Related tools
+
+Part of a small family of focused, local MCP servers for Google Workspace data the hosted connectors don't expose:
+
+- **gmail-attachments-mcp** — download Gmail attachment bytes to disk *(this repo)*
+- **[google-drive-comments-mcp](https://github.com/zayansalman/google-drive-comments-mcp)** — read comment threads on Docs/Sheets/Slides
+- **[google-drive-files-mcp](https://github.com/zayansalman/google-drive-files-mcp)** — move/organize Drive files
+
+They can share one OAuth login or stay isolated — see each repo's setup.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
