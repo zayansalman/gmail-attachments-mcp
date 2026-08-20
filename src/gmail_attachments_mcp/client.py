@@ -65,7 +65,7 @@ def search(query: str, max_results: int = 10) -> list[ThreadSummary]:
         h = _headers(first)
         attachment_filenames: list[str] = []
         for msg in thread["messages"]:
-            for part in walk_attachment_parts(msg["payload"].get("parts", [])):
+            for part in walk_attachment_parts([msg["payload"]]):
                 attachment_filenames.append(part.get("filename", ""))
         out.append({
             "thread_id": t["id"],
@@ -102,7 +102,7 @@ def download_thread_attachments(
     for msg in thread["messages"]:
         h = _headers(msg)
         subj = safe_filename(h.get("subject", "no-subject"), 50)
-        for part in walk_attachment_parts(msg["payload"].get("parts", [])):
+        for part in walk_attachment_parts([msg["payload"]]):
             filename = part["filename"]
             if allowed and filename.rsplit(".", 1)[-1].lower() not in allowed:
                 continue
