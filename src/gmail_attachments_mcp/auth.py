@@ -1,6 +1,7 @@
 """OAuth flow + token management."""
 from __future__ import annotations
 
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -40,7 +41,14 @@ def authenticate(allow_browser: bool = False) -> Credentials:
         return creds
 
     if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        try:
+            creds.refresh(Request())
+        except RefreshError as e:
+            raise GmailAuthError(
+                f"Gmail refresh token at {config.token_path()} was rejected "
+                f"(expired or revoked): {e}. Delete the token file and run "
+                "`gmail-attachments-mcp setup` again to re-authorize."
+            ) from e
         _save_token(creds)
         return creds
 
@@ -59,7 +67,7 @@ def authenticate(allow_browser: bool = False) -> Credentials:
         )
 
     flow = InstalledAppFlow.from_client_secrets_file(str(cred_path), config.scopes())
-    creds = flow.run_local_server(port=0)
+    creds = flow.run_local_server(port=0, open_browser=False)
     _save_token(creds)
     return creds
 
